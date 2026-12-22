@@ -1,7 +1,6 @@
 # LLM-Written World Models and the Soundness of Safety Shields
 
 Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia Uni, Fall 2026).
-Anjolaoluwa Fajemisin · amf2320@columbia.edu
 
 An LLM writes a PRISM model of a grid world from an English description. Storm builds a safety shield from it,
 and the shield is compared in every state with the shield built from the true model.
