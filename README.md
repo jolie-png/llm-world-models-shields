@@ -1,6 +1,6 @@
 # LLM-Written World Models and the Soundness of Safety Shields
 
-Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia Uni, Fall 2026).
+Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia University, Fall 2026).
 Anjolaoluwa Fajemisin · amf2320@columbia.edu
 
 An LLM writes a PRISM model of a grid world from an English description. Storm builds a safety shield from it,
@@ -17,12 +17,14 @@ and the shield is compared in every state with the shield built from the true mo
 | `analysis.py`, `extras.py`, `extras2.py`, `extras3.py` | Analysis, omission sweep, hedging, game-reading shield, Proposition 1 check |
 | `repair.py`, `baseline.py`, `rl.py` | Repair loop, data-only baseline, Q-learning |
 | `gen.py` | Procedurally generated worlds |
+| `evidence_generated.py` | Evidence of absence vs. explain-only repair on 12 generated ice worlds (Colab cell, Gemini) |
+| `regrade_generated.py` | Regrades those repaired models with the game-reading shield (no API) |
 | `true_models/` | True PRISM models |
 | `models/llm_models.zip` | Every LLM-written model |
 
 ## Reproduce
 
-You don't need an API key is needed to check the results :) Unzip `models/llm_models.zip` into `models/`, then:
+No API key is needed to check the results. Unzip `models/llm_models.zip` into `models/`, then:
 
 ```python
 import harness as H, gen
