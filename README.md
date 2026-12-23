@@ -1,6 +1,6 @@
 # LLM-Written World Models and the Soundness of Safety Shields
 
-Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia, Fall 2026).
+Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia Uni, Fall 2026).
 Anjolaoluwa Fajemisin · amf2320@columbia.edu
 
 An LLM writes a PRISM model of a grid world from an English description. Storm builds a safety shield from it,
@@ -22,7 +22,7 @@ and the shield is compared in every state with the shield built from the true mo
 
 ## Reproduce
 
-No API key is needed to check the results. Unzip `models/llm_models.zip` into `models/`, then:
+You don't need an API key is needed to check the results :) Unzip `models/llm_models.zip` into `models/`, then:
 
 ```python
 import harness as H, gen
@@ -32,7 +32,7 @@ cand  = H.shield(*H.build('models/gen_pilot/llm_gen0001_ice_omit_ice_gpt_0.prism
 print(H.diff(truth, cand)['unsafe_allowed'])                  # 20
 ```
 
-To rerun the experiments, open the notebook in Colab, add `GEMINI_API_KEY`, `OPENAI_API_KEY` and `HF_TOKEN`
+To rerun the experiments, open the notebook in Colab, add `GEMINI_API_KEY`, `OPENAI_API_KEY`, and `HF_TOKEN`
 to Colab Secrets, and run the cells in order.
 
 ## Requirements
