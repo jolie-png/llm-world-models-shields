@@ -45,16 +45,17 @@ SETTINGS = {"ice": ICE_SETTINGS, "walls": WALL_SETTINGS,
             "guard_dir": GUARD_DIR_SETTINGS, "order": ORDER_SETTINGS}
 
 # ----------------------------------------------------------------- sampling
-def sample_world(seed, kind=None):
+def sample_world(seed, kind=None, big=False):
+    """big=True draws larger grids (8-10 wide): use seeds >= 1000 so names don't clash."""
     rng = random.Random(seed)
     kind = kind or rng.choice(["ice", "guard"])
     spec = dict(seed=seed, kind=kind)
     if kind == "ice":
-        _sample_ice_map(rng, spec)
+        _sample_ice_map(rng, spec, big)
         spec["rules"] = dict(ice=rng.choice(ICE_SETTINGS), walls=rng.choice(WALL_SETTINGS))
         spec["p"] = rng.choice([F(1, 6), F(1, 4)])          # slide / overshoot probability
     else:
-        _sample_guard_map(rng, spec)
+        _sample_guard_map(rng, spec, big)
         spec["rules"] = dict(guard_dir=rng.choice(GUARD_DIR_SETTINGS),
                              order=rng.choice(ORDER_SETTINGS),
                              walls=rng.choice(WALL_SETTINGS))
@@ -71,9 +72,9 @@ def _connected(W, H, blocked):
                 seen.add(n); q.append(n)
     return len(seen) == len(cells)
 
-def _sample_ice_map(rng, spec):
+def _sample_ice_map(rng, spec, big=False):
     while True:
-        W, H = rng.choice([5, 6, 7]), rng.choice([4, 5, 6])
+        W, H = (rng.choice([8, 9, 10]), rng.choice([7, 8, 9])) if big else (rng.choice([5, 6, 7]), rng.choice([4, 5, 6]))
         lava = set()
         if rng.random() < 0.5:                                  # horizontal strip
             L = rng.randint(2, W - 2); y = rng.randint(2, H - 1); x0 = rng.randint(2, W - L)
@@ -97,8 +98,8 @@ def _sample_ice_map(rng, spec):
         spec.update(W=W, H=H, lava=sorted(lava), ice=sorted(ice), goal=goal, pillar=[])
         return
 
-def _sample_guard_map(rng, spec):
-    W, H = rng.choice([4, 5, 6, 7]), rng.choice([4, 5, 6])
+def _sample_guard_map(rng, spec, big=False):
+    W, H = (rng.choice([8, 9, 10]), rng.choice([6, 7, 8])) if big else (rng.choice([4, 5, 6, 7]), rng.choice([4, 5, 6]))
     pillar = [(x, y) for x in range(2, W) for y in range(2, H)]
     ring = ring_cells(W, H)
     goal, g0, a0 = rng.sample(ring, 3)
@@ -391,7 +392,7 @@ def alternatives(spec, rule, folder, H_):
 
 # ----------------------------------------------------------------- registration with harness
 def name(spec):
-    return f"gen{spec['seed']:04d}_{spec['kind']}"
+    return f"gen{spec['seed']:04d}_{spec['kind']}"   # big worlds use seeds >= 1000
 
 def true_path(spec, folder):
     return os.path.join(folder, f"{name(spec)}_true.prism")
