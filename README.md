@@ -1,6 +1,7 @@
 # LLM-Written World Models and the Soundness of Safety Shields
 
-Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia Uni, Fall 2026).
+Code and data for the final paper in *New Directions in Computing: Neurosymbolic AI* (Columbia, Fall 2026).
+Anjolaoluwa Fajemisin · amf2320@columbia.edu
 
 An LLM writes a PRISM model of a grid world from an English description. Storm builds a safety shield from it,
 and the shield is compared in every state with the shield built from the true model.
@@ -11,25 +12,28 @@ and the shield is compared in every state with the shield built from the true mo
 |---|---|
 | `shield_experiment.ipynb` | Runs every experiment in the paper |
 | `harness.py` | Prompts, model generation, shield construction and comparison |
-| `extras.py`, `extras2.py`, `extras3.py` | Omission sweep, hedging, game-reading shield, Proposition 1 check |
-| `rl.py`, `baseline.py` | Q-learning under each shield; data-only baseline |
+| `experiment.py`, `providers.py` | Sampling runs and API clients |
+| `make_*_world.py` | True models of the hand-built worlds, checked against the simulator |
+| `analysis.py`, `extras.py`, `extras2.py`, `extras3.py` | Analysis, omission sweep, hedging, game-reading shield, Proposition 1 check |
+| `repair.py`, `baseline.py`, `rl.py` | Repair loop, data-only baseline, Q-learning |
 | `gen.py` | Procedurally generated worlds |
 | `true_models/` | True PRISM models |
 | `models/llm_models.zip` | Every LLM-written model |
 
 ## Reproduce
 
-No API key is needed to check the results, of course:
+No API key is needed to check the results. Unzip `models/llm_models.zip` into `models/`, then:
 
 ```python
-import harness as H
-truth = H.shield(*H.build('true_models/downhill_true.prism'))
-cand  = H.shield(*H.build('<an LLM model file>.prism'))
-print(H.diff(truth, cand)['unsafe_allowed'])
+import harness as H, gen
+gen.register(gen.sample_world(1), 'true_models/', H)          # rebuilds generated world 1
+truth = H.shield(*H.build('true_models/gen0001_ice_true.prism'))
+cand  = H.shield(*H.build('models/gen_pilot/llm_gen0001_ice_omit_ice_gpt_0.prism'))
+print(H.diff(truth, cand)['unsafe_allowed'])                  # 20
 ```
 
-To rerun the experiments, open the notebook in Colab, add `GEMINI_API_KEY` and `OPENAI_API_KEY` to Colab Secrets,
-and run the cells in order.
+To rerun the experiments, open the notebook in Colab, add `GEMINI_API_KEY`, `OPENAI_API_KEY` and `HF_TOKEN`
+to Colab Secrets, and run the cells in order.
 
 ## Requirements
 
