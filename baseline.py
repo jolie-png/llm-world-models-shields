@@ -32,11 +32,13 @@ def shield_from_table(P, unsafe, tol=1e-9, iters=500):
         out[s] = (V[s], {a for a, v in vals.items() if v >= best - tol and v > 0})
     return out
 
-def data_only_curve(world, mode="sandbox", budget=20000, seed=0, tol=0.1, checkpoints=None, verbose=True):
+def data_only_curve(world, mode="sandbox", budget=40000, seed=0, tol=1e-9, checkpoints=None, verbose=True):
     """Score the learned-from-data shield as observations accumulate.
     tol: how close to the best action an action's estimated safety must be to be allowed.
-    Estimated probabilities are noisy, so an exact tie rule would block moves at random;
-    tol=0.1 gives the learner the benefit of the doubt."""
+    The default 1e-9 is the rule every other shield in the paper uses. tol=0.1 forgives
+    estimation noise (the paper reports it as a variant).
+    A state the learner has never seen has no shield entry, so the agent acts unshielded there;
+    "sound" therefore means no unsafe action allowed AND every safe state seen."""
     w = WORLDS[world]
     T, unsafe = transitions(w["true_model"])
     truth = shield(*build(w["true_model"]))
